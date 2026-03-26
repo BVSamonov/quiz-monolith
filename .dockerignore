@@ -1,0 +1,44 @@
+# Node.js
+node_modules
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+package-lock.json
+npm-shrinkwrap.json
+.npm
+
+# Сборка
+dist
+coverage
+.nyc_output
+
+# Системные
+.DS_Store
+Thumbs.db
+
+# Git
+.git
+.gitignore
+.gitmodules
+
+# IDE / Редакторы
+.vscode
+.idea
+*.swp
+*.swo
+*.tmp
+
+# Окружение
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Docker
+Dockerfile
+.dockerignore
+
+# Документация и прочее
+README.md
+LICENSE
