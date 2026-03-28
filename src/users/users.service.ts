@@ -4,7 +4,8 @@ import { Repository } from 'typeorm';
 import * as bcrypt from 'bcrypt';
 import { User } from './entities/user.entity';
 import { CreateUserDto } from './dto/create-user.dto';
-import { UserRole } from './enums/user-role.enum';
+import { UserRole } from '../common/enums';
+import { IUser } from '../common/types';
 import { UpdateUserDto } from './dto/update-user.dto'
 
 @Injectable()
@@ -30,7 +31,7 @@ export class UsersService {
     return await this.userRepository.save(user);
   }
 
-  async updateRole (id: string, dto: UpdateUserDto): Promise<User> {
+  async updateRole (id: IUser['id'], dto: UpdateUserDto): Promise<User> {
     const existingUser = await this.userRepository.findOne({ where: { id } })
 
     if (!existingUser) {
@@ -42,7 +43,7 @@ export class UsersService {
     return await this.userRepository.save(existingUser);
   }
 
-  async findById (id: string): Promise<User> {
+  async findById (id: IUser['id']): Promise<User> {
     const user = await this.userRepository.findOne({ where: { id } })
 
     if (!user) {
@@ -56,5 +57,23 @@ export class UsersService {
     const users = await this.userRepository.find()
 
     return users
+  }
+
+  async findByEmail(email: IUser['email']): Promise<User | null> {
+    return await this.userRepository.findOne({ where: { email } });
+  }
+
+  async saveRefreshToken(userId: IUser['id'], refreshToken: IUser['refreshToken']): Promise<void> {
+    await this.userRepository.update(userId, { refreshToken });
+  }
+
+  async removeRefreshToken(userId: IUser['id']): Promise<void> {
+    await this.userRepository.update(userId, { refreshToken: undefined });
+  }
+
+  async isRefreshTokenValid(userId: IUser['id'], refreshToken: IUser['refreshToken']): Promise<boolean> {
+    const user = await this.userRepository.findOne({ where: { id: userId } });
+
+    return user?.refreshToken === refreshToken;
   }
 }

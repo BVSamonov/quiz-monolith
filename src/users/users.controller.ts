@@ -3,7 +3,7 @@ import { plainToInstance } from 'class-transformer';
 import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UserResponseDto } from './dto/user-response.dto';
-import { UserRole } from './enums/user-role.enum'
+import { IUser } from '../common/types'
 import { UpdateUserDto } from './dto/update-user.dto'
 
 @Controller('users')
@@ -20,7 +20,7 @@ export class UsersController {
 
 
   @Get(':id')
-  async findOne(@Param('id') id: string): Promise<UserResponseDto> {
+  async findOne(@Param('id') id: IUser['id']): Promise<UserResponseDto> {
     const user = await this.usersService.findById(id);
 
     return plainToInstance(UserResponseDto, user);
@@ -34,7 +34,7 @@ export class UsersController {
   }
 
   @Patch(':id/role')
-  async updateRole (@Param('id') id: string, @Body() dto: UpdateUserDto) {
+  async updateRole (@Param('id') id: IUser['id'], @Body() dto: UpdateUserDto) {
     const user = await this.usersService.updateRole(id, dto)
 
     return plainToInstance(UserResponseDto, user)
