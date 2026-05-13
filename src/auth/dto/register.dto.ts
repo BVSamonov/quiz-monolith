@@ -1,5 +1,5 @@
-import { IsEmail, IsString, MinLength } from 'class-validator';
-import { ILoginUser } from '../../common/types';
+import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
+import { ILoginUser, IRegisterUser } from '../../common/types';
 
 export class RegisterDto {
   @IsEmail({}, { message: 'Некорректный email' })
@@ -8,4 +8,7 @@ export class RegisterDto {
   @IsString()
   @MinLength(6, { message: 'Пароль должен быть не менее 6 символов' })
   readonly password: ILoginUser['password'];
+
+  @IsNotEmpty()
+  readonly name: IRegisterUser['name'];
 }

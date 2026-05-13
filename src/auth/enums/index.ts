@@ -1,1 +1,1 @@
-export * from './token-expiration.enum'
+export * from './token-expiration.enum';

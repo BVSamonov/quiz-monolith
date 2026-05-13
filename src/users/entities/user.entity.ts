@@ -6,8 +6,8 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
-import { IUser } from '../../common/types'
-import { UserRole } from '../../common/enums'
+import { IUser } from '../../common/types';
+import { UserRole } from '../../common/enums';
 
 @Entity()
 export class User {

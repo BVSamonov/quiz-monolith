@@ -1,5 +1,5 @@
 import { Expose } from 'class-transformer';
-import { IUser } from '../../common/types'
+import { IUser } from '../../common/types';
 
 export class UserResponseDto {
   @Expose()
@@ -9,8 +9,8 @@ export class UserResponseDto {
   readonly email: IUser['email'];
 
   @Expose()
-  readonly role: IUser['role']
+  readonly role: IUser['role'];
 
   @Expose()
-  readonly createdAt: IUser['createdAt']
+  readonly createdAt: IUser['createdAt'];
 }

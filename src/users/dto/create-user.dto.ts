@@ -1,12 +1,6 @@
-import {
-    MinLength,
-    IsEmail,
-    IsNotEmpty
-} from "class-validator"
+import { MinLength, IsEmail, IsNotEmpty } from 'class-validator';
 
-import { IRegisterUser } from '../../common/types'
-
-
+import { IRegisterUser } from '../../common/types';
 
 export class CreateUserDto {
   @IsEmail({}, { message: 'Некорректный email' })

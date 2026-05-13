@@ -1,4 +1,4 @@
-import { UserRole } from '../enums'
+import { UserRole } from '../enums';
 import { UserId, UserEmail, RefreshToken, AccessToken } from './user.types';
 
 /** Данные для JWT */
