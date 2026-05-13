@@ -1,7 +1,7 @@
 import { IsEnum } from 'class-validator';
-import { UserRole } from '../enums/user-role.enum'
+import { UserRole } from '../../common/enums';
 
 export class UpdateUserDto {
   @IsEnum(UserRole)
-  readonly role: UserRole
+  readonly role: UserRole;
 }

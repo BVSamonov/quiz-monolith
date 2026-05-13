@@ -1,16 +1,16 @@
 import { Expose } from 'class-transformer';
-import { UserRole } from '../enums/user-role.enum'
+import { IUser } from '../../common/types';
 
 export class UserResponseDto {
   @Expose()
-  readonly id: string;
+  readonly id: IUser['id'];
 
   @Expose()
-  readonly email: string;
+  readonly email: IUser['email'];
 
   @Expose()
-  readonly role: UserRole
+  readonly role: IUser['role'];
 
   @Expose()
-  readonly createdAt: Date
+  readonly createdAt: IUser['createdAt'];
 }

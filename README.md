@@ -13,16 +13,17 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 ////////////
 
+Что сделал:
+
+- Добавил 2 метода в AuthService (validateUser и refreshToken)
+
 План на следующий заход:
 
-1. Создать базовые эндпоинты для авторизации
-2. Подключиться к PostgreSQL и убедиться в наличии БД
-3. Выполнить миграции и убедиться в наличии таблиц
+- добавить logout
+- реализовать AuthController и AuthModule
+- подключить все в App
 
-Следующий шаг:
 
-1. Сделать свагер
-2. Добавить Auth Guard
 
 
 

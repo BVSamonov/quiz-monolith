@@ -8,7 +8,7 @@ export function validateEnv() {
   if (!fs.existsSync(ENV_FILE)) {
     throw new Error(
       `Файл окружения "${ENV_FILE}" не найден. ` +
-      `Пожалуйста, создайте его на основе ".env.example".`
+        `Пожалуйста, создайте его на основе ".env.example".`,
     );
   }
 
@@ -27,9 +27,10 @@ export function validateEnv() {
     'DB_NAME',
     'PORT',
     'NODE_ENV',
+    'JWT_SECRET',
   ];
 
-  const missing = required.filter(key => !process.env[key]);
+  const missing = required.filter((key) => !process.env[key]);
 
   if (missing.length > 0) {
     throw new Error(`Отсутствуют переменные в .env: ${missing.join(', ')}`);

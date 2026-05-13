@@ -1,6 +1,6 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
-import { validateEnv } from './env.validation'
+import { validateEnv } from './env.validation';
 
 async function bootstrap() {
   try {
