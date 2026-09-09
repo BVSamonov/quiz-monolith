@@ -15,13 +15,11 @@ docker compose -f docker-compose.prod.yml up -d --build
 
 Что сделал:
 
-- Добавил 2 метода в AuthService (validateUser и refreshToken)
+- Добавил swagger
 
 План на следующий заход:
 
-- добавить logout
-- реализовать AuthController и AuthModule
-- подключить все в App
+- Проверить работу авторизации в Insomnia
 
 
 

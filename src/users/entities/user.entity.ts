@@ -6,34 +6,33 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Exclude } from 'class-transformer';
-import { IUser } from '../../common/types';
 import { UserRole } from '../../common/enums';
 
 @Entity()
 export class User {
   @PrimaryGeneratedColumn('uuid')
-  id: IUser['id'];
+  id: string;
 
   @Column({ unique: true })
-  email: IUser['email'];
+  email: string;
 
   @Exclude()
   @Column()
-  passwordHash: IUser['passwordHash'];
+  passwordHash!: string;
 
   @Column({
     type: 'enum',
     enum: UserRole,
     default: UserRole.USER,
   })
-  role: IUser['role'];
+  role: UserRole;
 
   @Column({ nullable: true })
-  refreshToken: IUser['refreshToken'];
+  refreshToken?: string;
 
   @CreateDateColumn()
-  createdAt: IUser['createdAt'];
+  createdAt: Date;
 
   @UpdateDateColumn()
-  updatedAt: IUser['updatedAt'];
+  updatedAt: Date;
 }

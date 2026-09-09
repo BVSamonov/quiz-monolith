@@ -27,6 +27,8 @@ services:
       context: .
       dockerfile: Dockerfile.dev
     command: npm run start:dev
+    tty: true
+    stdin_open: true
     ports:
       - '${PORT}:${PORT}'
     env_file: .env
